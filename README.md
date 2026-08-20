@@ -1,61 +1,59 @@
-# 👗 Fashion Retail Analytics Portfolio
+# ElixirIQ: End-to-End Fashion Retail Analytics
 
-Welcome to the **Fashion Retail Analytics** repository! This project simulates the workflow of a Data Analyst/Data Scientist working at a modern fashion retail brand. It contains four end-to-end data projects designed to showcase a wide range of analytical and machine learning skills.
+I built this repository to tackle the core data challenges faced by modern e-commerce and retail fashion brands. Instead of working on disconnected datasets, I wanted to build a cohesive, interconnected analytics engine for a single fashion brand ("ElixirIQ"). 
 
----
+My goal was to see how much actionable business value I could extract from raw data by moving through the entire data science lifecycle—from basic reporting all the way to advanced machine learning.
 
-## 📂 Project Structure
-
-This repository is divided into four distinct projects, each focusing on a different aspect of retail analytics:
-
-### [Project 1: Sales EDA & Interactive Dashboard](./project_1_eda_dashboard)
-*   **Goal:** Clean, analyze, and visualize a 10,000-row fashion retail sales dataset.
-*   **Skills:** Exploratory Data Analysis (EDA), Data Cleaning, Pandas, Matplotlib, Plotly.
-*   **Deliverable:** An interactive Streamlit dashboard (`app.py`) allowing stakeholders to filter revenue, return rates, and category performance by date and channel.
-
-### [Project 2: Inventory Demand Forecasting](./project_2_demand_forecasting)
-*   **Goal:** Predict future demand to optimize inventory levels and prevent stockouts.
-*   **Skills:** Time-Series Analysis, Holt-Winters Exponential Smoothing, Supply Chain Analytics.
-*   **Deliverable:** A Python script calculating Safety Stock, Reorder Points (ROP), Economic Order Quantity (EOQ), and generating forecast visualizations.
-
-### [Project 3: Customer Segmentation (Unsupervised ML)](./project_3_customer_segmentation)
-*   **Goal:** Group customers based on purchasing behavior for targeted marketing.
-*   **Skills:** RFM (Recency, Frequency, Monetary) Analysis, K-Means Clustering, Data Scaling (`StandardScaler`).
-*   **Deliverable:** Algorithmically segments customers into 4 distinct groups (e.g., Champions, At-Risk) and generates distribution charts.
-
-### [Project 4: Sentiment Analysis on Fashion Reviews (Ensemble ML)](./project_4_sentiment_analysis)
-*   **Goal:** Extract emotional sentiment from raw, unstructured Amazon Shoe Reviews.
-*   **Skills:** Natural Language Processing (NLTK), TF-IDF, Ensemble Machine Learning (XGBoost, Bagging, Logistic Regression), Hyperparameter Tuning (`RandomizedSearchCV`).
-*   **Deliverable:** A highly optimized `VotingClassifier` pipeline that achieves **87.7% accuracy** on 23,000+ real-world reviews, complete with clean Word Clouds.
+I broke the work down into four sequential phases:
 
 ---
 
-## 🛠️ Technology Stack
-*   **Language:** Python 3.x
+### [Phase 1: Understanding the Baseline (EDA & Dashboard)](./project_1_eda_dashboard)
+Before applying any complex algorithms, I needed to understand what the business was actually doing. 
+*   **What I did:** I cleaned and analyzed a 10,000-row transactional dataset and built a fully interactive **Streamlit dashboard**. 
+*   **Business Impact:** This allows stakeholders to instantly filter through historical revenue, return rates, and category performance across different regions and sales channels (DTC, Wholesale, Showroom).
+
+### [Phase 2: Supply Chain Optimization (Demand Forecasting)](./project_2_demand_forecasting)
+Once I had a grasp on past sales, the next logical step was predicting *future* demand to prevent costly stockouts or overstock situations. 
+*   **What I did:** I modeled the time-series data using **Holt-Winters Exponential Smoothing**.
+*   **Business Impact:** I went beyond just predicting sales numbers and wrote logic to calculate actual supply chain metrics, including **Safety Stock**, **Reorder Points (ROP)**, and **Economic Order Quantity (EOQ)** for the brand's top categories.
+
+### [Phase 3: Targeted Marketing (Customer Segmentation)](./project_3_customer_segmentation)
+Knowing *what* we sell is important, but I needed to know *who* we were selling to.
+*   **What I did:** I wrote an algorithm to calculate RFM (Recency, Frequency, Monetary) metrics for every unique buyer in the database. I then scaled the data and used **K-Means Clustering** (Unsupervised ML).
+*   **Business Impact:** The algorithm successfully grouped the customer base into 4 distinct behavioral segments (e.g., 'Champions', 'At-Risk', 'Recent Customers'), allowing the marketing team to run highly targeted email campaigns.
+
+### [Phase 4: Customer Feedback (Ensemble Sentiment Analysis)](./project_4_sentiment_analysis)
+Finally, quantitative sales numbers don't tell the whole story—customer feedback does. I wanted to see if I could automate the reading of product reviews.
+*   **What I did:** I pulled a massive dataset of real Amazon shoe reviews. I applied deep NLP text-cleaning using **NLTK** (RegEx, custom Stop Words, WordNet Lemmatization). To push accuracy to the absolute limit, I built a Master Ensemble model utilizing a **Voting Classifier** that combined **XGBoost**, a Bagged **LinearSVC**, and **Logistic Regression**.
+*   **Business Impact:** The model parses unstructured text and classifies sentiment with **87.7% accuracy** (the theoretical ceiling for classical ML on this data), and generates clean Word Clouds to instantly identify product pain-points.
+
+---
+
+## 🛠️ The Tech Stack I Used
 *   **Data Manipulation:** `pandas`, `numpy`
 *   **Machine Learning:** `scikit-learn`, `xgboost`
-*   **NLP:** `nltk`, Hugging Face `datasets`
-*   **Visualization:** `matplotlib`, `seaborn`, `plotly`, `wordcloud`
-*   **Dashboarding:** `streamlit`
+*   **Natural Language Processing:** `nltk`, Hugging Face `datasets`
+*   **Data Visualization:** `matplotlib`, `seaborn`, `plotly`
+*   **Web App/Dashboard:** `streamlit`
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run the Code
+
+If you'd like to run any of these projects locally:
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/peeyushagarwal2004/Fashion-Retail-Analytics.git
    cd Fashion-Retail-Analytics
    ```
-2. Install the required dependencies:
+2. Install the dependencies:
    ```bash
    pip install pandas numpy matplotlib seaborn plotly streamlit scikit-learn xgboost nltk wordcloud datasets
    ```
-3. Navigate into any project folder and run the respective scripts. For example, to launch the dashboard:
+3. Navigate into any phase's folder and run the scripts. For example, to view the dashboard:
    ```bash
    cd project_1_eda_dashboard
    streamlit run app.py
    ```
-
----
-*Created by [Peeyush Agarwal](https://github.com/peeyushagarwal2004).*
